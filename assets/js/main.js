@@ -3,38 +3,38 @@
 // Mobile menu toggle
 function toggleMobileMenu() {
     const menu = document.getElementById('mobileMenu');
-    if (menu) {
-        menu.classList.toggle('hidden');
-    }
-}
-
-// Tablet menu toggle
-function toggleTabMenu() {
-    const menu = document.getElementById('tabMenu');
-    const backdrop = document.getElementById('tabMenuBackdrop');
+    const backdrop = document.getElementById('mobileMenuBackdrop');
     
     if (menu && backdrop) {
-        const isHidden = menu.classList.contains('hidden') || menu.classList.contains('-translate-x-full');
+        // Check if menu is hidden
+        const hasHiddenClass = menu.classList.contains('hidden');
+        const hasTranslateClass = menu.classList.contains('-translate-x-full');
+        const hasDisplayNone = menu.style.display === 'none';
+        const isHidden = hasHiddenClass || hasTranslateClass || hasDisplayNone;
         
         if (isHidden) {
             // Open menu - ensure backdrop is shown first
             backdrop.classList.remove('hidden');
             backdrop.style.display = 'block';
             backdrop.style.pointerEvents = 'auto';
-            backdrop.style.zIndex = '9998';
+            backdrop.style.zIndex = '64';
             backdrop.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+            backdrop.style.opacity = '1';
+            backdrop.style.visibility = 'visible';
             
             // Then show menu
             menu.classList.remove('hidden');
             menu.style.display = 'block';
             menu.style.pointerEvents = 'auto';
-            menu.style.zIndex = '9999';
+            menu.style.zIndex = '65';
             menu.style.backgroundColor = '#ffffff';
             menu.style.position = 'fixed';
             menu.style.top = '0';
             menu.style.left = '0';
             menu.style.height = '100vh';
             menu.style.width = '20rem';
+            menu.style.opacity = '1';
+            menu.style.visibility = 'visible';
             
             // Trigger slide-in animation
             requestAnimationFrame(() => {
@@ -48,13 +48,87 @@ function toggleTabMenu() {
             // Close menu
             menu.classList.add('-translate-x-full');
             backdrop.style.pointerEvents = 'none';
+            backdrop.style.opacity = '0';
+            backdrop.style.visibility = 'hidden';
             menu.style.pointerEvents = 'none';
             // Wait for animation to complete before hiding backdrop
             setTimeout(() => {
                 backdrop.classList.add('hidden');
                 backdrop.style.display = 'none';
+                backdrop.style.opacity = '0';
+                backdrop.style.visibility = 'hidden';
                 menu.classList.add('hidden');
                 menu.style.display = 'none';
+                menu.style.opacity = '0';
+                menu.style.visibility = 'hidden';
+                document.body.style.overflow = '';
+            }, 300);
+        }
+    }
+}
+
+// Tablet menu toggle
+function toggleTabMenu() {
+    const menu = document.getElementById('tabMenu');
+    const backdrop = document.getElementById('tabMenuBackdrop');
+    
+    if (menu && backdrop) {
+        // Check if menu is hidden - menu is hidden if it has 'hidden' class OR '-translate-x-full' class
+        // Also check display style as fallback
+        const hasHiddenClass = menu.classList.contains('hidden');
+        const hasTranslateClass = menu.classList.contains('-translate-x-full');
+        const hasDisplayNone = menu.style.display === 'none';
+        const isHidden = hasHiddenClass || hasTranslateClass || hasDisplayNone;
+        
+        if (isHidden) {
+            // Open menu - ensure backdrop is shown first
+            backdrop.classList.remove('hidden');
+            backdrop.style.display = 'block';
+            backdrop.style.pointerEvents = 'auto';
+            backdrop.style.zIndex = '9998';
+            backdrop.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+            backdrop.style.opacity = '1';
+            backdrop.style.visibility = 'visible';
+            
+            // Then show menu
+            menu.classList.remove('hidden');
+            menu.style.display = 'block';
+            menu.style.pointerEvents = 'auto';
+            menu.style.zIndex = '9999';
+            menu.style.backgroundColor = '#ffffff';
+            menu.style.position = 'fixed';
+            menu.style.top = '0';
+            menu.style.left = '0';
+            menu.style.height = '100vh';
+            menu.style.width = '20rem';
+            menu.style.opacity = '1';
+            menu.style.visibility = 'visible';
+            
+            // Trigger slide-in animation
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    menu.classList.remove('-translate-x-full');
+                });
+            });
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = 'hidden';
+        } else {
+            // Close menu
+            menu.classList.add('-translate-x-full');
+            backdrop.style.pointerEvents = 'none';
+            backdrop.style.opacity = '0';
+            backdrop.style.visibility = 'hidden';
+            menu.style.pointerEvents = 'none';
+            // Wait for animation to complete before hiding backdrop
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+                backdrop.style.display = 'none';
+                backdrop.style.opacity = '0';
+                backdrop.style.visibility = 'hidden';
+                menu.classList.add('hidden');
+                menu.style.display = 'none';
+                menu.style.opacity = '0';
+                menu.style.visibility = 'hidden';
                 document.body.style.overflow = '';
             }, 300);
         }
@@ -65,14 +139,20 @@ function toggleTabMenu() {
 document.addEventListener('click', (e) => {
     const mobileMenu = document.getElementById('mobileMenu');
     const menuButton = document.getElementById('menuButton');
+    const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
     const tabMenu = document.getElementById('tabMenu');
     const tabMenuButton = document.getElementById('tabMenuButton');
     
     // Close mobile menu
-    if (mobileMenu && menuButton && 
-        !mobileMenu.contains(e.target) && 
-        !menuButton.contains(e.target)) {
-        mobileMenu.classList.add('hidden');
+    if (mobileMenu && menuButton) {
+        const isMenuOpen = mobileMenu && !mobileMenu.classList.contains('hidden') && !mobileMenu.classList.contains('-translate-x-full');
+        
+        if (isMenuOpen && 
+            !mobileMenu.contains(e.target) && 
+            !menuButton.contains(e.target) &&
+            (!mobileMenuBackdrop || !mobileMenuBackdrop.contains(e.target))) {
+            toggleMobileMenu();
+        }
     }
     
     // Close tablet menu
@@ -170,12 +250,113 @@ function toggleView(viewType) {
     }
 }
 
+// Ensure backdrop is hidden on page navigation
+window.addEventListener('pageshow', (event) => {
+    const tabMenu = document.getElementById('tabMenu');
+    const tabMenuBackdrop = document.getElementById('tabMenuBackdrop');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+    
+    if (tabMenuBackdrop) {
+        tabMenuBackdrop.classList.add('hidden');
+        tabMenuBackdrop.style.display = 'none';
+        tabMenuBackdrop.style.opacity = '0';
+        tabMenuBackdrop.style.visibility = 'hidden';
+        tabMenuBackdrop.style.pointerEvents = 'none';
+    }
+    if (tabMenu) {
+        tabMenu.classList.add('hidden');
+        tabMenu.classList.add('-translate-x-full');
+        tabMenu.style.display = 'none';
+        tabMenu.style.opacity = '0';
+        tabMenu.style.visibility = 'hidden';
+        tabMenu.style.pointerEvents = 'none';
+    }
+    if (mobileMenu) {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.add('-translate-x-full');
+        mobileMenu.style.display = 'none';
+        mobileMenu.style.opacity = '0';
+        mobileMenu.style.visibility = 'hidden';
+        mobileMenu.style.pointerEvents = 'none';
+    }
+    if (mobileMenuBackdrop) {
+        mobileMenuBackdrop.classList.add('hidden');
+        mobileMenuBackdrop.style.display = 'none';
+        mobileMenuBackdrop.style.opacity = '0';
+        mobileMenuBackdrop.style.visibility = 'hidden';
+        mobileMenuBackdrop.style.pointerEvents = 'none';
+    }
+    document.body.style.overflow = '';
+});
+
 // Load saved view preference
 window.addEventListener('DOMContentLoaded', () => {
     const savedView = localStorage.getItem('viewPreference');
     if (savedView) {
         toggleView(savedView);
     }
+    
+    // Ensure dropdowns are hidden on page load
+    const homeDropdown = document.getElementById('homeDropdown');
+    const accountDropdown = document.getElementById('accountDropdown');
+    const homeArrow = document.getElementById('homeDropdownArrow');
+    const accountArrow = document.getElementById('accountDropdownArrow');
+    
+    if (homeDropdown) {
+        homeDropdown.classList.add('hidden');
+    }
+    if (accountDropdown) {
+        accountDropdown.classList.add('hidden');
+    }
+    if (homeArrow) {
+        homeArrow.style.transform = 'rotate(0deg)';
+    }
+    if (accountArrow) {
+        accountArrow.style.transform = 'rotate(0deg)';
+    }
+    
+    // Ensure tablet menu and backdrop are hidden on page load
+    const tabMenu = document.getElementById('tabMenu');
+    const tabMenuBackdrop = document.getElementById('tabMenuBackdrop');
+    
+    if (tabMenu) {
+        tabMenu.classList.add('hidden');
+        tabMenu.classList.add('-translate-x-full');
+        tabMenu.style.display = 'none';
+        tabMenu.style.opacity = '0';
+        tabMenu.style.visibility = 'hidden';
+        tabMenu.style.pointerEvents = 'none';
+    }
+    if (tabMenuBackdrop) {
+        tabMenuBackdrop.classList.add('hidden');
+        tabMenuBackdrop.style.display = 'none';
+        tabMenuBackdrop.style.opacity = '0';
+        tabMenuBackdrop.style.visibility = 'hidden';
+        tabMenuBackdrop.style.pointerEvents = 'none';
+    }
+    
+    // Ensure mobile menu is hidden on page load
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+    if (mobileMenu) {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.add('-translate-x-full');
+        mobileMenu.style.display = 'none';
+        mobileMenu.style.opacity = '0';
+        mobileMenu.style.visibility = 'hidden';
+        mobileMenu.style.pointerEvents = 'none';
+    }
+    if (mobileMenuBackdrop) {
+        mobileMenuBackdrop.classList.add('hidden');
+        mobileMenuBackdrop.style.display = 'none';
+        mobileMenuBackdrop.style.opacity = '0';
+        mobileMenuBackdrop.style.visibility = 'hidden';
+        mobileMenuBackdrop.style.pointerEvents = 'none';
+    }
+    
+    // Ensure body scroll is enabled on page load
+    document.body.style.overflow = '';
 });
 
 // Toast notifications
@@ -234,6 +415,76 @@ function validateForm(formId) {
     
     return isValid;
 }
+
+// Home dropdown toggle
+function toggleHomeDropdown() {
+    const dropdown = document.getElementById('homeDropdown');
+    const arrow = document.getElementById('homeDropdownArrow');
+    
+    if (dropdown) {
+        const isHidden = dropdown.classList.contains('hidden');
+        dropdown.classList.toggle('hidden');
+        
+        // Rotate arrow
+        if (arrow) {
+            if (isHidden) {
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+    }
+}
+
+// Account dropdown toggle
+function toggleAccountDropdown() {
+    const dropdown = document.getElementById('accountDropdown');
+    const arrow = document.getElementById('accountDropdownArrow');
+    
+    if (dropdown) {
+        const isHidden = dropdown.classList.contains('hidden');
+        dropdown.classList.toggle('hidden');
+        
+        // Rotate arrow
+        if (arrow) {
+            if (isHidden) {
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+    }
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+    const homeDropdown = document.getElementById('homeDropdown');
+    const homeDropdownButton = document.getElementById('homeDropdownButton');
+    const arrow = document.getElementById('homeDropdownArrow');
+    
+    if (homeDropdown && homeDropdownButton && 
+        !homeDropdown.contains(e.target) && 
+        !homeDropdownButton.contains(e.target)) {
+        homeDropdown.classList.add('hidden');
+        if (arrow) {
+            arrow.style.transform = 'rotate(0deg)';
+        }
+    }
+    
+    // Close account dropdown when clicking outside
+    const accountDropdown = document.getElementById('accountDropdown');
+    const accountDropdownButton = document.getElementById('accountDropdownButton');
+    const accountArrow = document.getElementById('accountDropdownArrow');
+    
+    if (accountDropdown && accountDropdownButton && 
+        !accountDropdown.contains(e.target) && 
+        !accountDropdownButton.contains(e.target)) {
+        accountDropdown.classList.add('hidden');
+        if (accountArrow) {
+            accountArrow.style.transform = 'rotate(0deg)';
+        }
+    }
+});
 
 // Smooth scroll to top
 function scrollToTop() {

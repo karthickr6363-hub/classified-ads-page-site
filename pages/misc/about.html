@@ -5,11 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - AdClassify</title>
     <!-- Base path detection for GitHub Pages -->
-    <script src="../../assets/js/github-pages-base.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-    <link rel="alternate icon" href="../../favicon.ico">
+    <script>
+        (function() {
+            const path = window.location.pathname;
+            const hostname = window.location.hostname;
+            let basePath = '/';
+            
+            if (hostname.includes('github.io')) {
+                const pathParts = path.split('/').filter(p => p && p !== 'index.html' && p !== '');
+                if (pathParts.length > 0) {
+                    const repoName = pathParts[0];
+                    if (repoName && !repoName.match(/\.(html|css|js|png|jpg|jpeg|svg|ico|gif|webp)$/i)) {
+                        basePath = '/' + repoName + '/';
+                    }
+                }
+            }
+            
+            window.BASE_PATH = basePath;
+            if (!document.querySelector('base')) {
+                const base = document.createElement('base');
+                base.href = basePath;
+                document.head.insertBefore(base, document.head.firstChild);
+            }
+        })();
+    </script>
+    
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.ico">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-gray-50">
@@ -27,10 +51,191 @@
                 AdClassify was founded in 2020 with a simple mission: to make buying and selling easier, safer, and more accessible for everyone. 
                 We've grown from a small local platform to a nationwide marketplace serving thousands of users every day.
             </p>
-            <p class="text-gray-700 leading-relaxed">
+            <p class="text-gray-700 leading-relaxed mb-4">
                 Our platform combines cutting-edge technology with user-friendly design to create the best classified ads experience. 
                 We're committed to building trust, ensuring safety, and helping our community find exactly what they're looking for.
             </p>
+            <p class="text-gray-700 leading-relaxed">
+                Today, AdClassify stands as one of the most trusted classified advertising platforms, connecting millions of buyers and sellers across the country. 
+                Our commitment to innovation, security, and user satisfaction drives everything we do.
+            </p>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 rounded-2xl shadow-xl p-8 md:p-12 mb-8 md:mb-12 text-white">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center">Our Impact</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl lg:text-5xl font-bold mb-2">50K+</div>
+                    <div class="text-sm md:text-base text-white/90">Active Listings</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl lg:text-5xl font-bold mb-2">25K+</div>
+                    <div class="text-sm md:text-base text-white/90">Happy Users</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl lg:text-5xl font-bold mb-2">200+</div>
+                    <div class="text-sm md:text-base text-white/90">Categories</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl lg:text-5xl font-bold mb-2">98%</div>
+                    <div class="text-sm md:text-base text-white/90">Success Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Values Section -->
+        <div class="mb-8 md:mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8 text-center">Our Core Values</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-handshake text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Trust</h3>
+                    <p class="text-sm text-gray-600">Building trust through transparency, verification, and honest communication with our community.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lightbulb text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Innovation</h3>
+                    <p class="text-sm text-gray-600">Continuously improving our platform with cutting-edge technology and user-focused features.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Security</h3>
+                    <p class="text-sm text-gray-600">Protecting our users with advanced security measures and proactive moderation.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Community</h3>
+                    <p class="text-sm text-gray-600">Fostering a positive, inclusive community where everyone can buy and sell with confidence.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why Choose Us Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 lg:p-12 mb-8 md:mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8 text-center">Why Choose AdClassify?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-check-circle text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Verified Sellers</h3>
+                        <p class="text-gray-600">All sellers go through a verification process to ensure authenticity and build trust in our marketplace.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-lock text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Secure Transactions</h3>
+                        <p class="text-gray-600">Your personal information and transactions are protected with industry-leading security measures.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-search text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Advanced Search</h3>
+                        <p class="text-gray-600">Find exactly what you're looking for with our powerful search filters and category organization.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-headset text-indigo-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">24/7 Support</h3>
+                        <p class="text-gray-600">Our dedicated support team is available around the clock to help with any questions or concerns.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-yellow-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Mobile Friendly</h3>
+                        <p class="text-gray-600">Access our platform from any device with our fully responsive design optimized for mobile use.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-pink-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Free to Use</h3>
+                        <p class="text-gray-600">Post your ads for free. We only charge for premium features and enhanced visibility options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 lg:p-12 mb-8 md:mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 md:mb-8 text-center">Our Journey</h2>
+            <div class="space-y-6 md:space-y-8">
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold">2020</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Platform Launch</h3>
+                        <p class="text-gray-600">AdClassify was launched with a vision to revolutionize the classified ads industry, starting with a small but dedicated team.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">2021</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Rapid Growth</h3>
+                        <p class="text-gray-600">Reached 10,000 active users and expanded to cover major cities across the country, establishing ourselves as a trusted marketplace.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">2022</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Mobile App Launch</h3>
+                        <p class="text-gray-600">Launched our mobile application, making it easier than ever for users to buy and sell on the go.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">2023</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">Security Enhancement</h3>
+                        <p class="text-gray-600">Introduced advanced verification systems and AI-powered moderation to ensure a safer marketplace for all users.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold">2024</div>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">50,000+ Listings</h3>
+                        <p class="text-gray-600">Celebrated a major milestone with over 50,000 active listings and 25,000+ registered users, continuing to grow and serve our community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 rounded-2xl shadow-xl p-8 md:p-12 text-center text-white mb-8 md:mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Join Our Growing Community</h2>
+            <p class="text-lg text-white/90 mb-6 max-w-2xl mx-auto">
+                Whether you're looking to buy, sell, or just explore, AdClassify is here to help you find what you need.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/pages/auth/register.html" class="px-6 py-3 bg-white text-purple-600 rounded-lg font-semibold hover:bg-gray-100 hover:scale-105 transition-all">
+                    Create Free Account
+                </a>
+                <a href="/pages/ads/post-ad.html" class="px-6 py-3 bg-transparent border-2 border-white text-white rounded-lg font-semibold hover:bg-white/20 hover:scale-105 transition-all">
+                    Post Your First Ad
+                </a>
+            </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-8 md:mb-12">

@@ -3,13 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ad Details - AdClassify</title>
+    <title>Browse Categories - AdClassify</title>
     <!-- Base path detection for GitHub Pages -->
-    <script src="../../assets/js/github-pages-base.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-    <link rel="alternate icon" href="../../favicon.ico">
+    <script>
+        (function() {
+            const path = window.location.pathname;
+            const hostname = window.location.hostname;
+            let basePath = '/';
+            
+            if (hostname.includes('github.io')) {
+                const pathParts = path.split('/').filter(p => p && p !== 'index.html' && p !== '');
+                if (pathParts.length > 0) {
+                    const repoName = pathParts[0];
+                    if (repoName && !repoName.match(/\.(html|css|js|png|jpg|jpeg|svg|ico|gif|webp)$/i)) {
+                        basePath = '/' + repoName + '/';
+                    }
+                }
+            }
+            
+            window.BASE_PATH = basePath;
+            if (!document.querySelector('base')) {
+                const base = document.createElement('base');
+                base.href = basePath;
+                document.head.insertBefore(base, document.head.firstChild);
+            }
+        })();
+    </script>
+    
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.ico">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-gray-50">

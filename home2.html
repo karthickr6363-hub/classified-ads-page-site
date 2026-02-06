@@ -145,7 +145,7 @@
     <div id="header-placeholder"></div>
 
     <!-- Hero Section - Split Design -->
-    <section class="relative h-screen bg-white overflow-hidden">
+    <section class="fixed top-0 left-0 right-0 z-40 h-screen bg-white overflow-hidden">
         <div class="absolute inset-0 hero-pattern"></div>
         
         <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
@@ -237,8 +237,11 @@
         </div>
     </section>
 
+    <!-- Spacer for fixed hero -->
+    <div class="h-screen"></div>
+
     <!-- Trending Now Section -->
-    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white relative z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between mb-10">
                 <div>
@@ -709,6 +712,8 @@
 
     <!-- Custom JS -->
     <script src="assets/js/main.js"></script>
+    <!-- Active Menu Highlighting -->
+    <script src="assets/js/active-menu.js"></script>
 </body>
 </html>
 

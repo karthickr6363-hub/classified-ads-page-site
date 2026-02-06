@@ -470,3 +470,50 @@ section[class*="min-h-\[90vh\]"] > div[class*="relative"][class*="z-\[10\]"] p {
     z-index: 11 !important;
     isolation: isolate;
 }
+
+/* Active menu item styles */
+header a.active-menu-item,
+header a.active-menu-item:hover {
+    color: #9333ea !important; /* purple-600 */
+    background-color: #faf5ff !important; /* purple-50 */
+}
+
+header button.active-menu-item,
+header button.active-menu-item:hover {
+    color: #9333ea !important; /* purple-600 */
+    background-color: #faf5ff !important; /* purple-50 */
+}
+
+/* Filter bar sticky positioning fix */
+.bg-white.border-b.sticky {
+    position: sticky !important;
+    top: 4rem !important; /* 64px - header height */
+    z-index: 50 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Ensure filter bar content is properly positioned */
+.bg-white.border-b.sticky .max-w-7xl {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure sidebar filters account for sticky filter bar */
+#filters.sticky {
+    top: 9rem !important; /* Header (4rem) + Filter bar (~5rem) = 144px */
+    z-index: 40 !important;
+}
+
+/* Content area spacing after sticky filter bar - prevent overlap */
+.content-area {
+    position: relative;
+    z-index: 1;
+    padding-top: 1rem !important;
+}
+
+/* Ensure content grid has proper spacing and doesn't get hidden */
+.content-area .grid {
+    position: relative;
+    z-index: 1;
+}

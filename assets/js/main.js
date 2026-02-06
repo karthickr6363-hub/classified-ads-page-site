@@ -506,3 +506,149 @@ window.addEventListener('scroll', () => {
     }
 });
 
+// Active menu highlighting
+function setActiveMenuItem() {
+    // Get current page path
+    const currentPath = window.location.pathname;
+    const basePath = window.BASE_PATH || '/';
+    
+    // Normalize the current path - remove base path and trailing slashes
+    let normalizedPath = currentPath;
+    if (basePath !== '/' && normalizedPath.startsWith(basePath)) {
+        normalizedPath = normalizedPath.substring(basePath.length);
+    }
+    // Remove leading/trailing slashes and normalize
+    normalizedPath = normalizedPath.replace(/^\/+|\/+$/g, '');
+    if (normalizedPath === '' || normalizedPath === 'index.html') {
+        normalizedPath = 'index.html';
+    }
+    
+    // Function to normalize href for comparison
+    function normalizeHref(href) {
+        if (!href) return '';
+        // Remove base path if present
+        let normalized = href;
+        if (basePath !== '/' && normalized.startsWith(basePath)) {
+            normalized = normalized.substring(basePath.length);
+        }
+        // Remove leading slash
+        normalized = normalized.replace(/^\/+/, '');
+        // Handle index.html
+        if (normalized === '' || normalized === 'index.html' || normalized.endsWith('/index.html')) {
+            return 'index.html';
+        }
+        return normalized;
+    }
+    
+    // Function to check if paths match
+    function pathsMatch(current, href) {
+        const normalizedHref = normalizeHref(href);
+        const normalizedCurrent = normalizedPath;
+        
+        // Exact match
+        if (normalizedCurrent === normalizedHref) {
+            return true;
+        }
+        
+        // Check if current path starts with href (for sub-pages)
+        if (normalizedCurrent.startsWith(normalizedHref + '/')) {
+            return true;
+        }
+        
+        // Special case: home pages
+        if ((normalizedCurrent === 'index.html' || normalizedCurrent === 'home2.html') && 
+            (normalizedHref === 'index.html' || normalizedHref === 'home2.html')) {
+            // Only match if exact
+            return normalizedCurrent === normalizedHref;
+        }
+        
+        return false;
+    }
+    
+    // Find all navigation links
+    const navLinks = document.querySelectorAll('header a[href]');
+    
+    navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('javascript:') || 
+            href.startsWith('mailto:') || href.startsWith('tel:')) {
+            return;
+        }
+        
+        // Check if this link matches the current page
+        if (pathsMatch(normalizedPath, href)) {
+            // Add active class
+            link.classList.add('active-menu-item');
+            
+            // For desktop navigation links
+            if (link.closest('.hidden.lg\\:flex')) {
+                link.classList.add('text-purple-600', 'bg-purple-50');
+                // Show the underline
+                const underline = link.querySelector('span.absolute.bottom-0');
+                if (underline) {
+                    underline.classList.remove('w-0');
+                    underline.classList.add('w-full');
+                }
+            }
+            
+            // For tablet menu links
+            if (link.closest('#tabMenu')) {
+                link.classList.add('bg-purple-50', 'text-purple-600');
+            }
+            
+            // For mobile menu links
+            if (link.closest('#mobileMenu')) {
+                link.classList.add('bg-purple-50', 'text-purple-600');
+            }
+            
+            // For home dropdown items
+            if (link.closest('#homeDropdown')) {
+                link.classList.add('bg-purple-50', 'text-purple-600');
+            }
+        } else {
+            // Remove active class if not matching
+            link.classList.remove('active-menu-item', 'text-purple-600', 'bg-purple-50');
+        }
+    });
+    
+    // Special handling for Home dropdown button - highlight if on index.html or home2.html
+    const homeDropdownButton = document.getElementById('homeDropdownButton');
+    if (homeDropdownButton && (normalizedPath === 'index.html' || normalizedPath === 'home2.html')) {
+        homeDropdownButton.classList.add('text-purple-600', 'bg-purple-50');
+    }
+}
+
+// Call setActiveMenuItem when DOM is ready and after header is loaded
+function initActiveMenu() {
+    // Try immediately
+    setActiveMenuItem();
+    
+    // Also try after a short delay to ensure header is loaded
+    setTimeout(() => {
+        setActiveMenuItem();
+    }, 100);
+    
+    // Try again after a longer delay (for dynamically loaded headers)
+    setTimeout(() => {
+        setActiveMenuItem();
+    }, 500);
+}
+
+// Initialize on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', initActiveMenu);
+
+// Also initialize when header is loaded (for dynamically loaded headers)
+const headerObserver = new MutationObserver(() => {
+    setActiveMenuItem();
+});
+
+// Observe header placeholder for changes
+document.addEventListener('DOMContentLoaded', () => {
+    const headerPlaceholder = document.getElementById('header-placeholder');
+    if (headerPlaceholder) {
+        headerObserver.observe(headerPlaceholder, {
+            childList: true,
+            subtree: true
+        });
+    }
+});

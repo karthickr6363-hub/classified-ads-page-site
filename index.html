@@ -557,6 +557,12 @@
                             console.log(`Successfully loaded ${placeholderId} from: ${currentPath}`);
                             // Fix all links in the loaded component to use base path
                             fixLinksInComponent(placeholder);
+                            // Set active menu item after header is loaded
+                            if (placeholderId === 'header-placeholder' && typeof setActiveMenuItem === 'function') {
+                                setTimeout(setActiveMenuItem, 50);
+                                setTimeout(setActiveMenuItem, 200);
+                                setTimeout(setActiveMenuItem, 500);
+                            }
                         }
                     })
                     .catch(err => {
@@ -600,6 +606,8 @@
 
     <!-- Custom JS -->
     <script src="assets/js/main.js"></script>
+    <!-- Active Menu Highlighting -->
+    <script src="assets/js/active-menu.js"></script>
 
     <!-- Tailwind config for animations -->
     <script>

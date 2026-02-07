@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse all categories on AdClassify - Find jobs, real estate, vehicles, electronics and more.">
+    <meta name="keywords" content="categories, browse, jobs, real estate, vehicles, electronics">
+    <title>Categories - AdClassify</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e' },
+                        brand: { 50: '#faf5ff', 100: '#f3e8ff', 200: '#e9d5ff', 300: '#d8b4fe', 400: '#c084fc', 500: '#a855f7', 600: '#9333ea', 700: '#7c3aed', 800: '#6b21a8', 900: '#581c87' }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <style>
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        .navbar-height { height: 72px; }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .btn-primary { background: linear-gradient(to right, #9333ea, #0ea5e9); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; transition: all 0.3s; }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .text-gradient { background: linear-gradient(to right, #9333ea, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .active-nav { color: #9333ea; background: #faf5ff; border-bottom: 2px solid #9333ea; }
+    </style>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    
+    <!-- Navigation (same as index.html) -->
+    <nav class="navbar-height fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-full">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home</a>
+                    <a href="home2.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home2</a>
+                    <a href="categories.html" class="active-nav px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Categories</a>
+                    <a href="post-ad.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Post Ad</a>
+                    <a href="pricing.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Pricing</a>
+                    <a href="locations.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Locations</a>
+                    <a href="dashboard.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Dashboard</a>
+                    <a href="help.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Help</a>
+                    <a href="register.html" class="btn-primary ml-4">Sign Up</a>
+                </div>
+                <div class="lg:hidden flex items-center space-x-4">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu (same as index.html) -->
+    <div id="mobileMenu" class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden">
+        <div class="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-800 shadow-2xl transform -translate-x-full transition-transform duration-300" id="mobileMenuPanel">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="index.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home</a>
+                <a href="home2.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home2</a>
+                <a href="categories.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Categories</a>
+                <a href="post-ad.html" class="btn-primary block text-center mb-2">Post Ad</a>
+                <a href="pricing.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Pricing</a>
+                <a href="locations.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Locations</a>
+                <a href="dashboard.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Dashboard</a>
+                <a href="help.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Help</a>
+                <a href="register.html" class="btn-primary block text-center">Sign Up</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-navbar-height">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-brand-600 via-primary-600 to-brand-700 text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Browse Categories</h1>
+                <p class="text-xl opacity-90 mb-8">Find exactly what you're looking for in our organized categories</p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-2">
+                    <div class="flex gap-2">
+                        <input type="text" placeholder="Search categories..." class="flex-1 px-6 py-4 text-lg border-0 focus:outline-none dark:text-white">
+                        <button class="btn-primary px-8">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Grid -->
+        <section class="py-16 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Jobs Category -->
+                    <a href="listings.html?category=jobs" class="card-hover bg-gradient-to-br from-blue-500 to-blue-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-briefcase text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">2,543</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Jobs</h3>
+                        <p class="opacity-90 mb-4">Full-time, part-time, freelance opportunities</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse all jobs
+                        </div>
+                    </a>
+
+                    <!-- Real Estate Category -->
+                    <a href="listings.html?category=real-estate" class="card-hover bg-gradient-to-br from-green-500 to-green-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-home text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">1,892</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Real Estate</h3>
+                        <p class="opacity-90 mb-4">Houses, apartments, commercial properties</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse properties
+                        </div>
+                    </a>
+
+                    <!-- Vehicles Category -->
+                    <a href="listings.html?category=vehicles" class="card-hover bg-gradient-to-br from-purple-500 to-purple-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-car text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">3,127</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Vehicles</h3>
+                        <p class="opacity-90 mb-4">Cars, motorcycles, trucks, boats</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse vehicles
+                        </div>
+                    </a>
+
+                    <!-- Electronics Category -->
+                    <a href="listings.html?category=electronics" class="card-hover bg-gradient-to-br from-orange-500 to-orange-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-laptop text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">4,892</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Electronics</h3>
+                        <p class="opacity-90 mb-4">Phones, computers, gadgets, appliances</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse electronics
+                        </div>
+                    </a>
+
+                    <!-- Services Category -->
+                    <a href="listings.html?category=services" class="card-hover bg-gradient-to-br from-pink-500 to-pink-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-concierge-bell text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">1,234</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Services</h3>
+                        <p class="opacity-90 mb-4">Home services, tutoring, repairs, consulting</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse services
+                        </div>
+                    </a>
+
+                    <!-- Home & Furniture Category -->
+                    <a href="listings.html?category=furniture" class="card-hover bg-gradient-to-br from-indigo-500 to-indigo-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-couch text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">2,781</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Home & Furniture</h3>
+                        <p class="opacity-90 mb-4">Furniture, decor, appliances, garden</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse furniture
+                        </div>
+                    </a>
+
+                    <!-- Fashion Category -->
+                    <a href="listings.html?category=fashion" class="card-hover bg-gradient-to-br from-red-500 to-red-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-tshirt text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">3,456</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Fashion</h3>
+                        <p class="opacity-90 mb-4">Clothing, shoes, accessories, jewelry</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse fashion
+                        </div>
+                    </a>
+
+                    <!-- Pets Category -->
+                    <a href="listings.html?category=pets" class="card-hover bg-gradient-to-br from-teal-500 to-teal-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-paw text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">892</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Pets</h3>
+                        <p class="opacity-90 mb-4">Dogs, cats, birds, pet supplies</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse pets
+                        </div>
+                    </a>
+
+                    <!-- Community Category -->
+                    <a href="listings.html?category=community" class="card-hover bg-gradient-to-br from-yellow-500 to-yellow-600 text-white p-8 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-6">
+                            <i class="fas fa-users text-5xl group-hover:scale-110 transition-transform duration-300"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">567</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Community</h3>
+                        <p class="opacity-90 mb-4">Events, activities, local groups</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse community
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 bg-gray-50 dark:bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Don't See What You're Looking For?</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">Post an ad and reach thousands of potential buyers</p>
+                <a href="post-ad.html" class="btn-primary text-lg px-8 py-4">
+                    <i class="fas fa-plus mr-2"></i>Post Your Ad
+        </section>
+    </main>
+
+    <!-- Dark Mode Toggle -->
+    <button onclick="toggleDarkMode()" class="fixed bottom-6 right-6 bg-brand-600 text-white p-3 rounded-full shadow-lg hover:bg-brand-700 transition-all duration-300 z-30 social-hover">
+        <i class="fas fa-moon" id="darkModeIcon"></i>
+    </button>
+
+    <!-- Footer (same as index.html) -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-white">AdClassify</span>
+                    </div>
+                    <p class="text-gray-400">Your trusted platform for buying and selling locally</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="categories.html" class="hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="post-ad.html" class="hover:text-white transition-colors">Post Ad</a></li>
+                        <li><a href="help.html" class="hover:text-white transition-colors">Help</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="cookie-policy.html" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors social-hover">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors social-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors social-hover">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p>&copy; 2025 AdClassify. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const panel = document.getElementById('mobileMenuPanel');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                setTimeout(() => panel.classList.remove('-translate-x-full'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                panel.classList.add('-translate-x-full');
+                setTimeout(() => menu.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Active Navigation Highlighting
+        function setActiveNav() {
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+                    link.classList.add('active-nav');
+                } else {
+                    link.classList.remove('active-nav');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setActiveNav();
+        });
+    </script>
+</body>
+</html>

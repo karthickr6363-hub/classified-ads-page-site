@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AdClassify Pricing Plans - Choose the perfect plan for your needs. Free ads, featured listings, and business accounts.">
+    <title>Pricing - AdClassify</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e' }, brand: { 50: '#faf5ff', 100: '#f3e8ff', 200: '#e9d5ff', 300: '#d8b4fe', 400: '#c084fc', 500: '#a855f7', 600: '#9333ea', 700: '#7c3aed', 800: '#6b21a8', 900: '#581c87' } } } }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        .navbar-height { height: 72px; }
+        .text-gradient { background: linear-gradient(to right, #9333ea, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .active-nav { color: #9333ea; background: #faf5ff; border-bottom: 2px solid #9333ea; }
+        .pricing-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .pricing-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .popular-badge { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    
+    <!-- Navigation -->
+    <nav class="navbar-height fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-full">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home</a>
+                    <a href="home2.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home2</a>
+                    <a href="categories.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Categories</a>
+                    <a href="post-ad.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Post Ad</a>
+                    <a href="pricing.html" class="active-nav px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Pricing</a>
+                    <a href="locations.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Locations</a>
+                    <a href="dashboard.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Dashboard</a>
+                    <a href="help.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Help</a>
+                    <a href="register.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 ml-4">Sign Up</a>
+                </div>
+                <div class="lg:hidden flex items-center space-x-4">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden">
+        <div class="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-800 shadow-2xl transform -translate-x-full transition-transform duration-300" id="mobileMenuPanel">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="index.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home</a>
+                <a href="home2.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home2</a>
+                <a href="categories.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Categories</a>
+                <a href="post-ad.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Post Ad</a>
+                <a href="pricing.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Pricing</a>
+                <a href="locations.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Locations</a>
+                <a href="dashboard.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Dashboard</a>
+                <a href="help.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Help</a>
+                <a href="register.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 block text-center">Sign Up</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-navbar-height">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-brand-600 via-primary-600 to-brand-700 text-white py-20" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1920&h=400&fit=crop'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Choose Your Perfect Plan</h1>
+                <p class="text-xl opacity-90 max-w-3xl mx-auto mb-8">
+                    Whether you're an individual seller or a growing business, we have the right pricing plan for you
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="toggleBilling()" class="bg-white bg-opacity-20 backdrop-blur-sm text-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-30 transition-all duration-300">
+                        <i class="fas fa-sync-alt mr-2"></i>
+                        <span id="billingToggle">Monthly Billing</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Plans -->
+        <section class="py-20 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Free Plan -->
+                    <div class="pricing-card bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 relative">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Free</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-6">Perfect for getting started</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold text-gray-900 dark:text-white">$0</span>
+                                <span class="text-gray-600 dark:text-gray-300">/month</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">3 free ads per month</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Basic ad features</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Standard visibility</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Email support</span>
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-times text-gray-400 mr-3"></i>
+                                <span>Featured placement</span>
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-times text-gray-400 mr-3"></i>
+                                <span>Analytics dashboard</span>
+                            </li>
+                        </ul>
+                        
+                        <button onclick="selectPlan('free')" class="w-full bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors">
+                            Get Started Free
+                        </button>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="pricing-card bg-gradient-to-br from-brand-600 to-primary-600 text-white rounded-2xl p-8 relative transform scale-105 shadow-2xl">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-yellow-400 text-gray-900 px-4 py-1 rounded-full text-sm font-bold popular-badge">
+                                MOST POPULAR
+                            </span>
+                        </div>
+                        
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold mb-2">Premium</h3>
+                            <p class="opacity-90 mb-6">For serious sellers</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold monthly-price">$19</span>
+                                <span class="opacity-90">/month</span>
+                                <span class="text-5xl font-bold yearly-price hidden">$190</span>
+                                <span class="opacity-90 yearly-price hidden">/year</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-white mr-3"></i>
+                                <span>Unlimited ads</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-white mr-3"></i>
+                                <span>Featured placement</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-white mr-3"></i>
+                                <span>Priority visibility</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-white mr-3"></i>
+                                <span>Analytics dashboard</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-white mr-3"></i>
+                                <span>24/7 chat support</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-white mr-3"></i>
+                                <span>Ad promotion tools</span>
+                            </li>
+                        </ul>
+                        
+                        <button onclick="selectPlan('premium')" class="w-full bg-white text-brand-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Start Premium Trial
+                        </button>
+                    </div>
+
+                    <!-- Business Plan -->
+                    <div class="pricing-card bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 relative">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Business</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-6">For growing businesses</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold text-gray-900 dark:text-white monthly-price">$49</span>
+                                <span class="text-gray-600 dark:text-gray-300">/month</span>
+                                <span class="text-5xl font-bold text-gray-900 dark:text-white yearly-price hidden">$490</span>
+                                <span class="text-gray-600 dark:text-gray-300 yearly-price hidden">/year</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Everything in Premium</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Team collaboration</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Bulk ad posting</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Custom branding</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">API access</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Dedicated account manager</span>
+                            </li>
+                        </ul>
+                        
+                        <button onclick="selectPlan('business')" class="w-full bg-gray-900 dark:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 dark:hover:bg-gray-500 transition-colors">
+                            Contact Sales
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Comparison -->
+        <section class="py-20 bg-gray-50 dark:bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Compare Features</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">See what's included in each plan</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-medium text-gray-900 dark:text-white">Feature</th>
+                                    <th class="px-6 py-4 text-center text-sm font-medium text-gray-900 dark:text-white">Free</th>
+                                    <th class="px-6 py-4 text-center text-sm font-medium text-gray-900 dark:text-white">Premium</th>
+                                    <th class="px-6 py-4 text-center text-sm font-medium text-gray-900 dark:text-white">Business</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                <tr>
+                                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Monthly Ads</td>
+                                    <td class="px-6 py-4 text-sm text-center text-gray-600 dark:text-gray-400">3</td>
+                                    <td class="px-6 py-4 text-sm text-center text-gray-600 dark:text-gray-400">Unlimited</td>
+                                    <td class="px-6 py-4 text-sm text-center text-gray-600 dark:text-gray-400">Unlimited</td>
+                                </tr>
+                                <tr class="bg-gray-50 dark:bg-gray-700">
+                                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Featured Placement</td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">Analytics Dashboard</td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </td>
+                                </tr>
+                                <tr class="bg-gray-50 dark:bg-gray-700">
+                                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">24/7 Support</td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-300">API Access</td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-times text-red-500"></i>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-center">
+                                        <i class="fas fa-check text-green-500"></i>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">Got questions? We've got answers</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Can I change plans anytime?</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately.</p>
+                    </div>
+
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Is there a free trial?</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Premium plans come with a 14-day free trial. No credit card required to start.</p>
+                    </div>
+
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">What payment methods do you accept?</h3>
+                        <p class="text-gray-600 dark:text-gray-300">We accept all major credit cards, PayPal, and bank transfers for business accounts.</p>
+                    </div>
+
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">Can I cancel anytime?</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Absolutely. No long-term contracts or cancellation fees. Cancel anytime with one click.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-r from-brand-600 to-primary-600 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Get Started?</h2>
+                <p class="text-xl mb-8 opacity-90">Join thousands of successful sellers on AdClassify</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="register.html" class="bg-white text-brand-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 hover:scale-105 transition-all duration-300">
+                        Start Free Trial
+                    </a>
+                    <a href="contact.html" class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-brand-600 transition-all duration-300">
+                        Talk to Sales
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Dark Mode Toggle -->
+    <button onclick="toggleDarkMode()" class="fixed bottom-6 right-6 bg-brand-600 text-white p-3 rounded-full shadow-lg hover:bg-brand-700 transition-all duration-300 z-30 social-hover">
+        <i class="fas fa-moon" id="darkModeIcon"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-white">AdClassify</span>
+                    </div>
+                    <p class="text-gray-400">Your trusted platform for buying and selling locally</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="categories.html" class="hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="post-ad.html" class="hover:text-white transition-colors">Post Ad</a></li>
+                        <li><a href="help.html" class="hover:text-white transition-colors">Help</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="cookie-policy.html" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p>&copy; 2025 AdClassify. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let isYearly = false;
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const panel = document.getElementById('mobileMenuPanel');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                setTimeout(() => panel.classList.remove('-translate-x-full'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                panel.classList.add('-translate-x-full');
+                setTimeout(() => menu.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        function toggleBilling() {
+            isYearly = !isYearly;
+            const toggle = document.getElementById('billingToggle');
+            const monthlyPrices = document.querySelectorAll('.monthly-price');
+            const yearlyPrices = document.querySelectorAll('.yearly-price');
+            
+            if (isYearly) {
+                toggle.textContent = 'Yearly Billing (Save 20%)';
+                monthlyPrices.forEach(el => el.classList.add('hidden'));
+                yearlyPrices.forEach(el => el.classList.remove('hidden'));
+            } else {
+                toggle.textContent = 'Monthly Billing';
+                monthlyPrices.forEach(el => el.classList.remove('hidden'));
+                yearlyPrices.forEach(el => el.classList.add('hidden'));
+            }
+        }
+
+        function selectPlan(plan) {
+            const planDetails = {
+                free: { name: 'Free Plan', price: '$0/month' },
+                premium: { name: 'Premium Plan', price: isYearly ? '$190/year' : '$19/month' },
+                business: { name: 'Business Plan', price: isYearly ? '$490/year' : '$49/month' }
+            };
+            
+            const selected = planDetails[plan];
+            if (plan === 'business') {
+                alert(`Selected: ${selected.name} (${selected.price})\n\nOur sales team will contact you shortly to set up your business account.`);
+            } else {
+                alert(`Selected: ${selected.name} (${selected.price})\n\nRedirecting to registration...`);
+                setTimeout(() => {
+                    window.location.href = 'register.html?plan=' + plan;
+                }, 1500);
+            }
+        }
+
+        function setActiveNav() {
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+                    link.classList.add('active-nav');
+                } else {
+                    link.classList.remove('active-nav');
+                }
+            });
+        }
+
+        if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setActiveNav();
+        });
+    </script>
+</body>
+</html>

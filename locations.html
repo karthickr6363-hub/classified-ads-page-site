@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AdClassify Locations - Find local ads and listings in your city. Browse city-wise pages for the best deals near you.">
+    <title>Locations - AdClassify</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e' }, brand: { 50: '#faf5ff', 100: '#f3e8ff', 200: '#e9d5ff', 300: '#d8b4fe', 400: '#c084fc', 500: '#a855f7', 600: '#9333ea', 700: '#7c3aed', 800: '#6b21a8', 900: '#581c87' } } } }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        .navbar-height { height: 72px; }
+        .text-gradient { background: linear-gradient(to right, #9333ea, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .active-nav { color: #9333ea; background: #faf5ff; border-bottom: 2px solid #9333ea; }
+        .location-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .location-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    
+    <!-- Navigation -->
+    <nav class="navbar-height fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-full">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home</a>
+                    <a href="home2.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home2</a>
+                    <a href="categories.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Categories</a>
+                    <a href="post-ad.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Post Ad</a>
+                    <a href="pricing.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Pricing</a>
+                    <a href="locations.html" class="active-nav px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Locations</a>
+                    <a href="dashboard.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Dashboard</a>
+                    <a href="help.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Help</a>
+                    <a href="register.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 ml-4">Sign Up</a>
+                </div>
+                <div class="lg:hidden flex items-center space-x-4">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden">
+        <div class="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-800 shadow-2xl transform -translate-x-full transition-transform duration-300" id="mobileMenuPanel">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="index.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home</a>
+                <a href="home2.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home2</a>
+                <a href="categories.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Categories</a>
+                <a href="post-ad.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Post Ad</a>
+                <a href="pricing.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Pricing</a>
+                <a href="locations.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Locations</a>
+                <a href="dashboard.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Dashboard</a>
+                <a href="help.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Help</a>
+                <a href="register.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 block text-center">Sign Up</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-navbar-height">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-brand-600 via-primary-600 to-brand-700 text-white py-20" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1920&h=400&fit=crop'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Find Local Deals</h1>
+                <p class="text-xl opacity-90 max-w-3xl mx-auto mb-8">
+                    Browse ads and listings in your city. Connect with local buyers and sellers in your area.
+                </p>
+                
+                <!-- Location Search -->
+                <div class="max-w-2xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-2">
+                    <div class="flex gap-2">
+                        <input type="text" id="locationSearch" placeholder="Enter your city or zip code..." 
+                               class="flex-1 px-6 py-4 text-lg border-0 focus:outline-none dark:text-white">
+                        <button onclick="searchLocation()" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-search mr-2"></i>
+                            Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold mb-2">200+</div>
+                        <div class="opacity-90">Cities Covered</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold mb-2">50K+</div>
+                        <div class="opacity-90">Active Users</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold mb-2">100K+</div>
+                        <div class="opacity-90">Daily Listings</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold mb-2">24/7</div>
+                        <div class="opacity-90">Local Support</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Cities -->
+        <section class="py-20 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Popular Cities</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">Browse listings in major cities across the country</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- New York -->
+                    <a href="locations/new-york.html" class="location-card bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-city text-3xl group-hover:scale-110 transition-transform"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">12,543 listings</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">New York</h3>
+                        <p class="opacity-90 mb-4">The Big Apple - Everything you need</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse New York
+                        </div>
+                    </a>
+
+                    <!-- Los Angeles -->
+                    <a href="locations/los-angeles.html" class="location-card bg-gradient-to-br from-orange-500 to-orange-600 text-white p-6 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-sun text-3xl group-hover:scale-110 transition-transform"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">9,821 listings</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Los Angeles</h3>
+                        <p class="opacity-90 mb-4">City of Angels - Entertainment capital</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse Los Angeles
+                        </div>
+                    </a>
+
+                    <!-- Chicago -->
+                    <a href="locations/chicago.html" class="location-card bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-building text-3xl group-hover:scale-110 transition-transform"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">7,234 listings</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Chicago</h3>
+                        <p class="opacity-90 mb-4">Windy City - Architecture & culture</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse Chicago
+                        </div>
+                    </a>
+
+                    <!-- Houston -->
+                    <a href="locations/houston.html" class="location-card bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-rocket text-3xl group-hover:scale-110 transition-transform"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">6,789 listings</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Houston</h3>
+                        <p class="opacity-90 mb-4">Space City - Innovation hub</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse Houston
+                        </div>
+                    </a>
+
+                    <!-- Phoenix -->
+                    <a href="locations/phoenix.html" class="location-card bg-gradient-to-br from-red-500 to-red-600 text-white p-6 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-temperature-high text-3xl group-hover:scale-110 transition-transform"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">5,432 listings</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Phoenix</h3>
+                        <p class="opacity-90 mb-4">Valley of the Sun - Desert living</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse Phoenix
+                        </div>
+                    </a>
+
+                    <!-- Philadelphia -->
+                    <a href="locations/philadelphia.html" class="location-card bg-gradient-to-br from-indigo-500 to-indigo-600 text-white p-6 rounded-2xl group">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-landmark text-3xl group-hover:scale-110 transition-transform"></i>
+                            <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">4,876 listings</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Philadelphia</h3>
+                        <p class="opacity-90 mb-4">City of Brotherly Love - Historic charm</p>
+                        <div class="flex items-center text-sm opacity-75">
+                            <i class="fas fa-arrow-right mr-2"></i>
+                            Browse Philadelphia
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map Section -->
+        <section class="py-20 bg-gray-50 dark:bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Interactive Map</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">Click on any region to explore local listings</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                    <div class="relative h-96 bg-gradient-to-br from-blue-100 to-green-100 dark:from-blue-900 dark:to-green-900 rounded-xl overflow-hidden">
+                        <!-- Map Placeholder -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-map-marked-alt text-6xl text-blue-500 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Interactive Map</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4">Click on your region to find local deals</p>
+                                <button onclick="detectLocation()" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                                    <i class="fas fa-location-arrow mr-2"></i>
+                                    Use My Location
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Map Points (Visual Representation) -->
+                        <div class="absolute top-1/4 left-1/4 w-4 h-4 bg-red-500 rounded-full animate-pulse cursor-pointer" onclick="selectRegion('northeast')"></div>
+                        <div class="absolute top-1/3 right-1/3 w-4 h-4 bg-red-500 rounded-full animate-pulse cursor-pointer" onclick="selectRegion('southeast')"></div>
+                        <div class="absolute bottom-1/3 left-1/3 w-4 h-4 bg-red-500 rounded-full animate-pulse cursor-pointer" onclick="selectRegion('midwest')"></div>
+                        <div class="absolute top-1/2 left-1/2 w-4 h-4 bg-red-500 rounded-full animate-pulse cursor-pointer" onclick="selectRegion('central')"></div>
+                        <div class="absolute bottom-1/4 right-1/4 w-4 h-4 bg-red-500 rounded-full animate-pulse cursor-pointer" onclick="selectRegion('southwest')"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Cities by State -->
+        <section class="py-20 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Browse by State</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300">Find listings in your state</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- California -->
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">California</h3>
+                        <ul class="space-y-2">
+                            <li><a href="locations/los-angeles.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Los Angeles</a></li>
+                            <li><a href="locations/san-francisco.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">San Francisco</a></li>
+                            <li><a href="locations/san-diego.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">San Diego</a></li>
+                            <li><a href="locations/sacramento.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Sacramento</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Texas -->
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Texas</h3>
+                        <ul class="space-y-2">
+                            <li><a href="locations/houston.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Houston</a></li>
+                            <li><a href="locations/dallas.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Dallas</a></li>
+                            <li><a href="locations/austin.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Austin</a></li>
+                            <li><a href="locations/san-antonio.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">San Antonio</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Florida -->
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Florida</h3>
+                        <ul class="space-y-2">
+                            <li><a href="locations/miami.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Miami</a></li>
+                            <li><a href="locations/orlando.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Orlando</a></li>
+                            <li><a href="locations/tampa.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Tampa</a></li>
+                            <li><a href="locations/jacksonville.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Jacksonville</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- New York -->
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">New York</h3>
+                        <ul class="space-y-2">
+                            <li><a href="locations/new-york.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">New York City</a></li>
+                            <li><a href="locations/buffalo.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Buffalo</a></li>
+                            <li><a href="locations/rochester.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Rochester</a></li>
+                            <li><a href="locations/albany.html" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 transition-colors">Albany</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="#" class="text-brand-600 hover:text-brand-700 font-medium">View All States & Cities →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-r from-brand-600 to-primary-600 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Can't Find Your City?</h2>
+                <p class="text-xl mb-8 opacity-90">We're expanding every day! Request your city to be added</p>
+                <button onclick="requestCity()" class="bg-white text-brand-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-plus-circle mr-2"></i>
+                    Request Your City
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Dark Mode Toggle -->
+    <button onclick="toggleDarkMode()" class="fixed bottom-6 right-6 bg-brand-600 text-white p-3 rounded-full shadow-lg hover:bg-brand-700 transition-all duration-300 z-30 social-hover">
+        <i class="fas fa-moon" id="darkModeIcon"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-white">AdClassify</span>
+                    </div>
+                    <p class="text-gray-400">Your trusted platform for buying and selling locally</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="categories.html" class="hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="post-ad.html" class="hover:text-white transition-colors">Post Ad</a></li>
+                        <li><a href="help.html" class="hover:text-white transition-colors">Help</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="cookie-policy.html" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p>&copy; 2025 AdClassify. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const panel = document.getElementById('mobileMenuPanel');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                setTimeout(() => panel.classList.remove('-translate-x-full'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                panel.classList.add('-translate-x-full');
+                setTimeout(() => menu.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        function searchLocation() {
+            const searchValue = document.getElementById('locationSearch').value;
+            if (searchValue) {
+                alert(`Searching for listings in: ${searchValue}\n\nIn a real implementation, this would redirect to the city page or show search results.`);
+            } else {
+                alert('Please enter a city or zip code');
+            }
+        }
+
+        function detectLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        alert(`Location detected!\n\nLat: ${position.coords.latitude}\nLng: ${position.coords.longitude}\n\nIn a real implementation, this would show nearby listings.`);
+                    },
+                    (error) => {
+                        alert('Location access denied. Please enter your city manually.');
+                    }
+                );
+            } else {
+                alert('Geolocation is not supported by your browser.');
+            }
+        }
+
+        function selectRegion(region) {
+            alert(`Selected region: ${region}\n\nIn a real implementation, this would show listings for the ${region} region.`);
+        }
+
+        function requestCity() {
+            const city = prompt('Which city would you like us to add?');
+            if (city) {
+                alert(`Thank you for requesting ${city}! We'll notify you when it's available.`);
+            }
+        }
+
+        function setActiveNav() {
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+                    link.classList.add('active-nav');
+                } else {
+                    link.classList.remove('active-nav');
+                }
+            });
+        }
+
+        // Handle Enter key in location search
+        document.getElementById('locationSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchLocation();
+            }
+        });
+
+        if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setActiveNav();
+        });
+    </script>
+</body>
+</html>

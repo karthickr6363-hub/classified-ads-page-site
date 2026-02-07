@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Post an ad on AdClassify - Reach thousands of potential buyers with our easy-to-use ad posting platform.">
+    <title>Post Ad - AdClassify</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e' }, brand: { 50: '#faf5ff', 100: '#f3e8ff', 200: '#e9d5ff', 300: '#d8b4fe', 400: '#c084fc', 500: '#a855f7', 600: '#9333ea', 700: '#7c3aed', 800: '#6b21a8', 900: '#581c87' } } } }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        .navbar-height { height: 72px; }
+        .text-gradient { background: linear-gradient(to right, #9333ea, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .active-nav { color: #9333ea; background: #faf5ff; border-bottom: 2px solid #9333ea; }
+        .file-upload { border: 2px dashed #cbd5e1; transition: all 0.3s; }
+        .file-upload:hover { border-color: #9333ea; background: #f3e8ff; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    
+    <!-- Navigation -->
+    <nav class="navbar-height fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-full">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home</a>
+                    <a href="home2.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home2</a>
+                    <a href="categories.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Categories</a>
+                    <a href="post-ad.html" class="active-nav px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Post Ad</a>
+                    <a href="pricing.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Pricing</a>
+                    <a href="locations.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Locations</a>
+                    <a href="dashboard.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Dashboard</a>
+                    <a href="help.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Help</a>
+                    <a href="register.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 ml-4">Sign Up</a>
+                </div>
+                <div class="lg:hidden flex items-center space-x-4">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden">
+        <div class="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-800 shadow-2xl transform -translate-x-full transition-transform duration-300" id="mobileMenuPanel">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="index.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home</a>
+                <a href="home2.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home2</a>
+                <a href="categories.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Categories</a>
+                <a href="post-ad.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Post Ad</a>
+                <a href="pricing.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Pricing</a>
+                <a href="locations.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Locations</a>
+                <a href="dashboard.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Dashboard</a>
+                <a href="help.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Help</a>
+                <a href="register.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 block text-center">Sign Up</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-navbar-height">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Progress Steps -->
+            <div class="mb-8">
+                <div class="flex items-center justify-center mb-8">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-brand-600 text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                        <div class="w-32 h-1 bg-gray-300 dark:bg-gray-600"></div>
+                        <div class="w-8 h-8 bg-gray-300 dark:bg-gray-600 text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                        <div class="w-32 h-1 bg-gray-300 dark:bg-gray-600"></div>
+                        <div class="w-8 h-8 bg-gray-300 dark:bg-gray-600 text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                        <div class="w-32 h-1 bg-gray-300 dark:bg-gray-600"></div>
+                        <div class="w-8 h-8 bg-gray-300 dark:bg-gray-600 text-white rounded-full flex items-center justify-center text-sm font-bold">4</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                        <p class="text-xs text-gray-600 dark:text-gray-300 mb-1">Category</p>
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">Select</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-600 dark:text-gray-300 mb-1">Details</p>
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">Fill Info</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-600 dark:text-gray-300 mb-1">Photos</p>
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">Upload</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-600 dark:text-gray-300 mb-1">Review</p>
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">Preview</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Ad Form -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">Post Your Ad</h1>
+
+                <form id="adForm" class="space-y-6">
+                    <!-- Category Selection -->
+                    <div>
+                        <label for="category" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Category *</label>
+                        <select id="category" name="category" required 
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                            <option value="">Select a category</option>
+                            <option value="jobs">Jobs</option>
+                            <option value="real-estate">Real Estate</option>
+                            <option value="vehicles">Vehicles</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="services">Services</option>
+                            <option value="furniture">Home & Furniture</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="pets">Pets</option>
+                            <option value="community">Community</option>
+                        </select>
+                    </div>
+
+                    <!-- Title and Description -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Ad Title *</label>
+                            <input type="text" id="title" name="title" required 
+                                   class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                                   placeholder="What are you selling?">
+                        </div>
+                        <div>
+                            <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Description *</label>
+                            <textarea id="description" name="description" rows="4" required 
+                                      class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                                      placeholder="Describe your item in detail..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Price and Condition -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Price *</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400">$</span>
+                                <input type="number" id="price" name="price" required 
+                                       class="w-full pl-8 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                                       placeholder="0.00">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="condition" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Condition *</label>
+                            <select id="condition" name="condition" required 
+                                    class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                <option value="">Select condition</option>
+                                <option value="new">New</option>
+                                <option value="like-new">Like New</option>
+                                <option value="excellent">Excellent</option>
+                                <option value="good">Good</option>
+                                <option value="fair">Fair</option>
+                                <option value="poor">Poor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Location and Contact -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="location" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Location *</label>
+                            <input type="text" id="location" name="location" required 
+                                   class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                                   placeholder="City, State">
+                        </div>
+                        <div>
+                            <label for="contactPhone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Contact Phone</label>
+                            <input type="tel" id="contactPhone" name="contactPhone" 
+                                   class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                                   placeholder="(Optional) For interested buyers">
+                        </div>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Photos</label>
+                        <div class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center file-upload">
+                            <input type="file" id="imageUpload" multiple accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                            <div id="imagePreview" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <!-- Image previews will be added here -->
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 dark:text-gray-300">Click to upload images or drag and drop</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Maximum 8 images. First image will be the cover photo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agreement -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                        <label class="flex items-start">
+                            <input type="checkbox" id="agreement" name="agreement" required class="rounded border-gray-300 text-brand-600 focus:ring-brand-500 dark:bg-gray-700 dark:border-gray-600 mt-1">
+                            <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">
+                                I agree to the <a href="terms.html" class="text-brand-600 hover:text-brand-700 underline">Terms of Service</a> and <a href="privacy.html" class="text-brand-600 hover:text-brand-700 underline">Privacy Policy</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button type="button" onclick="previewAd()" class="flex-1 px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-eye mr-2"></i>
+                            Preview Ad
+                        </button>
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-check mr-2"></i>
+                            Publish Ad
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-white">AdClassify</span>
+                    </div>
+                    <p class="text-gray-400">Your trusted platform for buying and selling locally</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="categories.html" class="hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="post-ad.html" class="hover:text-white transition-colors">Post Ad</a></li>
+                        <li><a href="help.html" class="hover:text-white transition-colors">Help</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="cookie-policy.html" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-600 transition-colors transform hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p>&copy; 2025 AdClassify. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const panel = document.getElementById('mobileMenuPanel');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                setTimeout(() => panel.classList.remove('-translate-x-full'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                panel.classList.add('-translate-x-full');
+                setTimeout(() => menu.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        function handleImageUpload(event) {
+            const files = event.target.files;
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            
+            Array.from(files).forEach((file, index) => {
+                if (file.type.startsWith('image/') && index < 8) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const div = document.createElement('div');
+                        div.className = 'relative group';
+                        div.innerHTML = `
+                            <img src="${e.target.result}" class="w-full h-32 object-cover rounded-lg">
+                            <button type="button" onclick="removeImage(this)" class="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <i class="fas fa-times text-xs"></i>
+                            </button>
+                        `;
+                        preview.appendChild(div);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function removeImage(button) {
+            button.parentElement.remove();
+        }
+
+        function previewAd() {
+            const form = document.getElementById('adForm');
+            const formData = new FormData(form);
+            
+            let preview = 'Ad Preview:\n\n';
+            preview += `Category: ${formData.get('category')}\n`;
+            preview += `Title: ${formData.get('title')}\n`;
+            preview += `Price: $${formData.get('price')}\n`;
+            preview += `Description: ${formData.get('description')}\n`;
+            preview += `Location: ${formData.get('location')}\n`;
+            
+            alert(preview);
+        }
+
+        function setActiveNav() {
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+                    link.classList.add('active-nav');
+                } else {
+                    link.classList.remove('active-nav');
+                }
+            });
+        }
+
+        document.getElementById('adForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const agreement = formData.get('agreement');
+            
+            if (!agreement) {
+                alert('Please agree to the terms and conditions');
+                return;
+            }
+            
+            // Here you would normally send the ad data to your backend
+            console.log('Ad submitted:', Object.fromEntries(formData));
+            
+            // Simulate successful submission
+            alert('Ad posted successfully! It will be reviewed and published shortly.');
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 2000);
+        });
+
+        if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setActiveNav();
+        });
+    </script>
+</body>
+</html>

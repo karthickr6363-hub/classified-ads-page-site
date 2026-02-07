@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AdClassify Dashboard - Manage your ads, messages, and account settings.">
+    <title>Dashboard - AdClassify</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e' },
+                        brand: { 50: '#faf5ff', 100: '#f3e8ff', 200: '#e9d5ff', 300: '#d8b4fe', 400: '#c084fc', 500: '#a855f7', 600: '#9333ea', 700: '#7c3aed', 800: '#6b21a8', 900: '#581c87' }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <style>
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        .navbar-height { height: 72px; }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .text-gradient { background: linear-gradient(to right, #9333ea, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .active-nav { color: #9333ea; background: #faf5ff; border-bottom: 2px solid #9333ea; }
+        .sidebar-item { transition: all 0.3s ease; }
+        .sidebar-item:hover { background: #faf5ff; transform: translateX(4px); }
+        .dark .sidebar-item:hover { background: #6b21a8; }
+    </style>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    
+    <!-- Navigation -->
+    <nav class="navbar-height fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-full">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home</a>
+                    <a href="home2.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Home2</a>
+                    <a href="categories.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Categories</a>
+                    <a href="post-ad.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Post Ad</a>
+                    <a href="pricing.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Pricing</a>
+                    <a href="locations.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Locations</a>
+                    <a href="dashboard.html" class="active-nav px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Dashboard</a>
+                    <a href="help.html" class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200 font-medium">Help</a>
+                    <a href="register.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 ml-4">Sign Up</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center space-x-4">
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden">
+        <div class="fixed left-0 top-0 h-full w-80 bg-white dark:bg-gray-800 shadow-2xl transform -translate-x-full transition-transform duration-300" id="mobileMenuPanel">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-brand-600 to-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            A
+                        </div>
+                        <span class="text-xl font-bold text-gradient">AdClassify</span>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="index.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home</a>
+                <a href="home2.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Home2</a>
+                <a href="categories.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Categories</a>
+                <a href="post-ad.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Post Ad</a>
+                <a href="pricing.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Pricing</a>
+                <a href="locations.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Locations</a>
+                <a href="dashboard.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Dashboard</a>
+                <a href="help.html" class="block px-4 py-3 text-gray-700 dark:text-gray-200 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium">Help</a>
+                <a href="register.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105 block text-center">Sign Up</a>
+                <a href="login.html" class="block px-4 py-3 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 rounded-lg transition-colors font-medium mt-4">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-navbar-height">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                
+                <!-- Sidebar (Desktop) -->
+                <aside class="lg:col-span-1 hidden lg:block">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 sticky top-24">
+                        <!-- User Profile -->
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 bg-gradient-to-br from-brand-600 to-primary-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                                JD
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">John Doe</h3>
+                            <p class="text-gray-600 dark:text-gray-300">john.doe@example.com</p>
+                        </div>
+                        
+                        <!-- Navigation Menu -->
+                        <nav class="space-y-2">
+                            <a href="#my-ads" class="sidebar-item flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 rounded-lg font-medium">
+                                <i class="fas fa-ad mr-3 text-brand-600"></i>
+                                My Ads
+                            </a>
+                            <a href="#messages" class="sidebar-item flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 rounded-lg font-medium">
+                                <i class="fas fa-envelope mr-3 text-brand-600"></i>
+                                Messages
+                                <span class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full">3</span>
+                            </a>
+                            <a href="#saved" class="sidebar-item flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 rounded-lg font-medium">
+                                <i class="fas fa-heart mr-3 text-brand-600"></i>
+                                Saved Ads
+                            </a>
+                            <a href="#profile" class="sidebar-item flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 rounded-lg font-medium">
+                                <i class="fas fa-user mr-3 text-brand-600"></i>
+                                Profile Settings
+                            </a>
+                            <a href="#payments" class="sidebar-item flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 rounded-lg font-medium">
+                                <i class="fas fa-credit-card mr-3 text-brand-600"></i>
+                                Payments
+                            </a>
+                            <a href="#help" class="sidebar-item flex items-center px-4 py-3 text-gray-700 dark:text-gray-200 rounded-lg font-medium">
+                                <i class="fas fa-question-circle mr-3 text-brand-600"></i>
+                                Help & Support
+                            </a>
+                            <a href="login.html" class="flex items-center px-4 py-3 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 rounded-lg font-medium mt-4">
+                                <i class="fas fa-sign-out-alt mr-3"></i>
+                                Logout
+                            </a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <div class="lg:col-span-3">
+                    <!-- Stats Overview -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 card-hover">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-brand-100 dark:bg-brand-900 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-ad text-brand-600 dark:text-brand-400"></i>
+                                </div>
+                                <span class="text-xs text-green-600 font-semibold">+12%</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">24</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Active Ads</p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 card-hover">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-eye text-blue-600 dark:text-blue-400"></i>
+                                </div>
+                                <span class="text-xs text-green-600 font-semibold">+8%</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">1,847</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Total Views</p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 card-hover">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-envelope text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <span class="text-xs text-green-600 font-semibold">+3</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">15</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">New Messages</p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 card-hover">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-heart text-purple-600 dark:text-purple-400"></i>
+                                </div>
+                                <span class="text-xs text-green-600 font-semibold">+5</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">42</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Saved Ads</p>
+                        </div>
+                    </div>
+
+                    <!-- Recent Ads -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 mb-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">My Recent Ads</h2>
+                            <a href="post-ad.html" class="bg-gradient-to-r from-brand-600 to-primary-600 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-plus mr-2"></i>Post New Ad
+                            </a>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-4 card-hover">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-semibold">Active</span>
+                                    <button class="text-gray-400 hover:text-gray-600">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold text-gray-900 dark:text-white mb-2">iPhone 14 Pro Max</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Brand new, sealed box. 256GB storage</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xl font-bold text-brand-600">$999</span>
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-700">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-red-600 hover:text-red-700">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="border border-gray-200 dark:border-gray-700 rounded-xl p-4 card-hover">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full font-semibold">Pending</span>
+                                    <button class="text-gray-400 hover:text-gray-600">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                                <h3 class="font-bold text-gray-900 dark:text-white mb-2">2023 Honda Civic</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">Low mileage, excellent condition</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xl font-bold text-brand-600">$24,500</span>
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-700">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-red-600 hover:text-red-700">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-6">
+                            <a href="#" class="text-brand-600 hover:text-brand-700 font-medium">View All My Ads →</a>
+                        </div>
+                    </div>
+
+                    <!-- Recent Messages -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Recent Messages</h2>
+                            <a href="#" class="text-brand-600 hover:text-brand-700 font-medium">View All →</a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors cursor-pointer">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                                    MK
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Mike Johnson</h4>
+                                        <span class="text-xs text-gray-500">2 hours ago</span>
+                                    </div>
+                                    <p class="text-gray-600 dark:text-gray-300 text-sm">Is the iPhone still available? I'm interested in buying it.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors cursor-pointer">
+                                <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white font-bold">
+                                    SJ
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">Sarah Williams</h4>
+                                        <span class="text-xs text-gray-500">5 hours ago</span>
+                                    </div>
+                                    <p class="text-gray-600 dark:text-gray-300 text-sm">Would you consider $950 for the Honda Civic?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const panel = document.getElementById('mobileMenuPanel');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                setTimeout(() => panel.classList.remove('-translate-x-full'), 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                panel.classList.add('-translate-x-full');
+                setTimeout(() => menu.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Active Navigation Highlighting
+        function setActiveNav() {
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+                    link.classList.add('active-nav');
+                } else {
+                    link.classList.remove('active-nav');
+                }
+            });
+        }
+
+        // Dark mode detection
+        if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setActiveNav();
+        });
+    </script>
+</body>
+</html>
